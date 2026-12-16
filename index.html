@@ -73,9 +73,13 @@ a:hover .arr.dn{transform:translateY(3px)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .side ul{list-style:none;margin:-14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;color:#cfcac0}
 .stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:110px}
-.subject{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(620px,92vw);height:470px;z-index:0;
-  -webkit-mask-image:radial-gradient(60% 62% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(60% 62% at 50% 48%,#000 45%,transparent 100%);animation:fadeIn 1.6s .1s var(--ease) both}
-.subject img{width:100%;height:100%;object-fit:cover;display:block}
+.subject{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(1000px,100vw);height:560px;z-index:0;
+  -webkit-mask-image:radial-gradient(55% 60% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(55% 60% at 50% 50%,#000 50%,transparent 100%);animation:fadeIn 1.6s .1s var(--ease) both}
+/* the galaxy photo is tilted: .gx tilts it back, .gx-spin turns it, and the img un-tilts it to face-on first, so it revolves like a real disc */
+.gx{position:absolute;inset:0;transform:rotate(-20deg) scaleY(.45)}
+.gx-spin{position:absolute;inset:0;animation:gxspin 140s linear infinite}
+.gx img{position:absolute;left:50%;top:50%;width:100%;height:auto;max-width:none;display:block;transform-origin:54.4% 44.6%;transform:translate(-54.4%,-44.6%) scaleY(2.222) rotate(20deg)}
+@keyframes gxspin{to{transform:rotate(-360deg)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .kicker{position:relative;z-index:1;color:#d8d4cb;margin:0 0 10px;animation:fade 1s .5s var(--ease) both}
 .name{position:relative;z-index:1;font-family:var(--serif);font-weight:400;font-size:clamp(68px,11.5vw,176px);line-height:.92;letter-spacing:-.025em;white-space:nowrap}
@@ -224,7 +228,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .clist{grid-template-columns:1fr}
   .bar .mid,.ribbon{display:none}
   .bar{grid-template-columns:1fr auto}.bar .rt{grid-column:auto}
-  .subject{height:380px}
+  .subject{height:420px}
 }
 @media (max-width:720px){
   .nav{padding:10px 10px 10px 18px}
@@ -321,9 +325,6 @@ section,.contact{scroll-margin-top:90px}
 .gc-dot{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--fg);pointer-events:none;z-index:10000;opacity:0;transition:opacity .3s}
 .gc-dot.on{opacity:1}.gc-dot.hide{opacity:0}
 html.gc-active,html.gc-active *{cursor:none!important}
-/* hero dot field: a grid of dots that ripples away from the cursor */
-.field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;
-  -webkit-mask-image:radial-gradient(70% 65% at 50% 45%,#000 35%,transparent 100%);mask-image:radial-gradient(70% 65% at 50% 45%,#000 35%,transparent 100%)}
 </style>
 </head>
 <body>
@@ -335,17 +336,16 @@ html.gc-active,html.gc-active *{cursor:none!important}
 </header>
 <div class="hero">
 <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<canvas class="field" id="field" aria-hidden="true"></canvas>
 <p class="corner l mono">Open to AI and ML roles</p>
 <p class="corner r mono">Faridabad, India</p>
 <div class="side" aria-hidden="true"><span class="mono">01 / Focus</span><span class="plus">+</span><ul class="mono"><li>Vision</li><li>Language</li><li>APIs</li></ul></div>
 <div class="stage">
-<div class="subject"><img src="assets/hero-cat.webp" alt="A cat drawn in dots, cut out by Prashant's segmentation model"></div>
+<div class="subject"><div class="gx"><div class="gx-spin"><img src="assets/hero-galaxy.webp" alt="A spiral galaxy drawn in white and orange dots"></div></div></div>
 <h1 class="name"><span class="w"><span>Prashant</span></span> <span class="w"><span><em>Dagar</em></span></span></h1>
 <p class="lede">I build <span class="rot" id="word">vision models</span>,<br>and the APIs that put them to work.</p>
 <div class="cta"><a class="explore" href="#work">See my work<span class="arr dn" aria-hidden="true">↓</span></a><a class="convo" href="#contact">Get in touch<span class="arr" aria-hidden="true">↗</span></a></div>
 </div>
-<div class="bar"><a class="scrolldisc mono" href="#about">Scroll <span class="arr" aria-hidden="true">↓</span></a><span class="mid mono">The cat was cut out by my own model</span></div>
+<div class="bar"><a class="scrolldisc mono" href="#about">Scroll <span class="arr" aria-hidden="true">↓</span></a></div>
 </div>
 <div class="stats">
 <div><strong>5</strong><span>projects with public code</span></div>
@@ -587,47 +587,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   addEventListener('mouseup', () => gc.classList.remove('down'));
 })();
 
-/* Dot field behind the name. Dots are pushed away from the cursor and glow; a slow wave runs when idle. */
-(() => {
-  const cv = $('field'); if (!cv) return;
-  const ctx = cv.getContext('2d'), hero = cv.parentElement;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GAP = 22, R = 170, PUSH = 26;
-  let w = 0, h = 0, dpr = 1, dots = [], mx = -9999, my = -9999, on = false, visible = true, t0 = performance.now();
-  const size = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2); w = hero.clientWidth; h = hero.clientHeight;
-    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    dots = [];
-    const ox = (w % GAP) / 2, oy = (h % GAP) / 2;
-    for (let y = oy; y < h; y += GAP) for (let x = ox; x < w; x += GAP) dots.push({ x, y, dx: 0, dy: 0 });
-  };
-  const draw = (now) => {
-    const t = (now - t0) / 1000;
-    ctx.clearRect(0, 0, w, h);
-    for (const d of dots) {
-      let tx = 0, ty = 0, glow = 0;
-      if (on) {
-        const vx = d.x - mx, vy = d.y - my, dist = Math.hypot(vx, vy);
-        if (dist < R && dist > .01) { const f = (1 - dist / R) ** 2; tx = vx / dist * f * PUSH; ty = vy / dist * f * PUSH; glow = f; }
-      }
-      const wave = still ? 0 : Math.sin(d.x * .012 + d.y * .008 - t * 1.4) * .5 + .5;
-      d.dx += (tx - d.dx) * .15; d.dy += (ty - d.dy) * .15;
-      const a = .14 + wave * .1 + glow * .75, r = 1.1 + wave * .25 + glow * 1.6;
-      ctx.fillStyle = glow > .05 ? `rgba(255,${Math.round(237 - glow * 115)},${Math.round(228 - glow * 167)},${a})` : `rgba(241,237,228,${a})`;
-      ctx.beginPath(); ctx.arc(d.x + d.dx, d.y + d.dy, r, 0, 6.2832); ctx.fill();
-    }
-    if (!still && visible) requestAnimationFrame(draw);
-  };
-  size();
-  addEventListener('resize', () => { size(); if (still) draw(performance.now()); });
-  addEventListener('mousemove', (e) => {
-    const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; on = my > -R && my < r.height + R;
-    if (still) draw(performance.now());
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => { on = false; });
-  new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was && !still) requestAnimationFrame(draw); }).observe(hero);
-  requestAnimationFrame(draw);
-})();
 </script>
 </body>
 </html>
