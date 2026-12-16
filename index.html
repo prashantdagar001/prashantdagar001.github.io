@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prashant Dagar</title>
+<meta name="description" content="Prashant Dagar builds computer vision and language model applications. B.Tech CSE, IIIT Sonepat, 2025.">
+<meta property="og:title" content="Prashant Dagar">
+<meta property="og:description" content="Prashant Dagar builds computer vision and language model applications. B.Tech CSE, IIIT Sonepat, 2025.">
+<meta name="theme-color" content="#050505">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+/* Layout: black stage hero (floating nav, faint column rules, mono side labels, large serif name), then numbered editorial sections in the same language. Single dark look by choice. */
+:root{
+  --bg:#050505;
+  --card:#0f0f10;
+  --fg:#f1ede4;
+  --muted:#8c8a85;
+  --line:#1d1d1f;
+  --line-2:#2c2c2f;
+  --accent:#ff7a3d;
+  --cool:#9fd3c7;
+  --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans:"Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono:"Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
+.label{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.label b{color:var(--accent);font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column}
+ 
+/* nav */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:40;margin:14px auto 0;width:min(100%,1080px);display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:12px 14px 12px 26px;border-radius:24px;background:rgba(18,18,19,.82);border:1px solid var(--line-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.logo{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:-.02em}
+.navlinks{display:flex;gap:34px;align-items:center;font-size:15px;color:#d8d4cb}
+.navlinks a:hover{color:var(--fg)}
+.talk{display:inline-flex;align-items:center;gap:26px;padding:13px 20px;border-radius:14px;background:#2a2a2c;border:1px solid #3a3a3d;font-size:15px;transition:background .3s,border-color .3s,color .3s}
+.talk:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.roll{display:inline-block;overflow:hidden;height:1.5em;line-height:1.5em;vertical-align:middle}
+.roll > span{display:block;transition:transform .45s var(--ease)}
+.roll > span::after{content:attr(data-t);display:block}
+a:hover .roll > span,button:hover .roll > span{transform:translateY(-50%)}
+.arr{display:inline-block;transition:transform .35s var(--ease)}
+a:hover .arr{transform:translate(3px,-3px)}
+a:hover .arr.dn{transform:translateY(3px)}
+ 
+/* hero */
+.hero{position:relative;margin-top:-86px;padding-top:120px;min-height:900px;display:flex;flex-direction:column;
+  margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-inline:max(16px, env(safe-area-inset-left, 0px))}
+.cols{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:repeat(6,1fr);max-width:1840px;margin:0 auto;padding-inline:4%}
+.cols i{border-left:1px solid rgba(255,255,255,.035)}
+.cols i:last-child{border-right:1px solid rgba(255,255,255,.035)}
+.corner{position:absolute;top:132px;z-index:3;display:flex;align-items:center;gap:12px;color:#d8d4cb;margin:0}
+.corner.l{left:4%}.corner.r{right:4%;color:var(--cool)}
+.corner.l::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,61,.6)}70%{box-shadow:0 0 0 8px rgba(255,122,61,0)}100%{box-shadow:0 0 0 0 rgba(255,122,61,0)}}
+.side{position:absolute;left:4%;top:300px;z-index:3;display:flex;flex-direction:column;gap:30px}
+.side .mono{color:var(--accent)}
+.side .plus{color:var(--accent);font-size:26px;line-height:1;font-family:var(--sans);font-weight:300;animation:spin 8s linear infinite;display:inline-block;width:fit-content}
+@keyframes spin{to{transform:rotate(360deg)}}
+.side ul{list-style:none;margin:-14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;color:#cfcac0}
+.stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:110px}
+.kicker{position:relative;z-index:1;color:#d8d4cb;margin:0 0 10px;animation:fade 1s .5s var(--ease) both}
+.name{position:relative;z-index:1;font-family:var(--serif);font-weight:400;font-size:clamp(68px,11.5vw,176px);line-height:.92;letter-spacing:-.025em;white-space:nowrap}
+.name .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .1em}
+.name .w > span{display:inline-block;animation:up 1.2s var(--ease) both}
+.name .w:nth-child(2) > span{animation-delay:.12s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.lede{position:relative;z-index:1;margin:26px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:#e2ded5;max-width:36ch;animation:fade 1s .7s var(--ease) both}
+.lede .rot{font-family:var(--serif);font-style:italic;font-size:1.15em;color:var(--fg);border-right:1px solid var(--accent);padding-right:2px;white-space:nowrap}
+.cta{position:relative;z-index:1;display:flex;gap:34px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:30px;animation:fade 1s .85s var(--ease) both}
+.explore{display:inline-flex;align-items:center;gap:36px;padding:14px 26px;border-radius:999px;border:1px solid #3a3a3d;font-size:15.5px;transition:background .3s,color .3s,border-color .3s}
+.explore:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.convo{display:inline-flex;align-items:center;gap:30px;font-size:15px;padding-bottom:8px;border-bottom:1px solid #6a6864;transition:border-color .3s}
+.convo:hover{border-color:var(--accent)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 4% 22px}
+.bar > *{min-width:0}
+.scrolldisc{display:flex;align-items:center;gap:16px;color:#d8d4cb;border-left:1px solid #5a5a5d;padding:10px 0 10px 20px;width:fit-content}
+.scrolldisc .arr{animation:bob 1.8s var(--ease) infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.bar .mid{color:var(--cool);text-align:center}
+.bar .rt{grid-column:3;display:flex;justify-content:flex-end;align-items:center;min-width:0}
+.ribbon{overflow:hidden;max-width:240px;color:var(--cool);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.ribbon span{display:inline-block;white-space:nowrap;animation:ribbon 14s linear infinite;padding-left:100%}
+@keyframes ribbon{to{transform:translateX(-100%)}}
+.motion{display:inline-flex;align-items:center;gap:10px;padding:14px 16px;background:#111;border:1px solid var(--line-2);color:#d8d4cb;cursor:pointer;font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
+.motion i{width:10px;height:12px;border-left:2px solid currentColor;border-right:2px solid currentColor}
+.motion[aria-pressed="true"] i{border:0;width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.motion:hover{color:var(--fg);border-color:#4a4a4d}
+ 
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:28px 22px 28px 0;min-width:0}
+.stats div + div{padding-left:22px;border-left:1px solid var(--line)}
+.stats strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+ 
+/* sections */
+section{padding-block:110px;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-bottom:56px}
+.sh > *{min-width:0}
+.sh h2{font-family:var(--serif);font-size:clamp(46px,6vw,82px);line-height:.98;letter-spacing:-.02em}
+.sh p.lead{color:var(--muted);font-size:17px;max-width:54ch;margin:22px 0 0}
+ 
+/* about */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;min-width:0;transition:border-color .4s,transform .5s var(--ease)}
+.box:hover{border-color:var(--line-2);transform:translateY(-6px)}
+.box .label{margin-bottom:46px;color:var(--accent)}
+.box h3{font-family:var(--serif);font-size:38px;line-height:1;margin-bottom:14px}
+.box p{margin:0;color:var(--muted)}
+ 
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .4s}
+.wc:hover{border-color:var(--line-2)}
+.wc.big{grid-column:1 / -1;display:grid;grid-template-columns:1.25fr 1fr}
+.media{position:relative;aspect-ratio:16/10;max-width:100%;background:#07080c;overflow:hidden;border-bottom:1px solid var(--line)}
+.wc.big .media{aspect-ratio:auto;min-height:380px;border-bottom:0;border-right:1px solid var(--line)}
+.media > *{transition:transform .9s var(--ease)}
+.wc:hover .media > .zoom{transform:scale(1.035)}
+.media canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:#c9c6bf;pointer-events:none}
+.hud.t{top:12px}.hud.b{bottom:12px}
+.rec{display:flex;align-items:center;gap:8px}
+.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff4d4d;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.count{background:rgba(255,122,61,.16);padding:2px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.body{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1}
+.body .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.idx{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.body h3{font-family:var(--serif);font-size:clamp(36px,3.6vw,48px);line-height:1}
+.body p{margin:0;color:var(--muted)}
+.body ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.body li{display:grid;grid-template-columns:20px 1fr;color:#cfcac0}
+.body li::before{content:"+";color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--mono);font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:#c9c6bf}
+.live{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,122,61,.35);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:auto;padding-top:6px;font-size:14.5px}
+.links a{display:inline-flex;align-items:center;gap:14px;border-bottom:1px solid #4a4845;padding-bottom:4px;transition:border-color .3s}
+.links a:hover{border-color:var(--accent)}
+.links .none{font-family:var(--mono);font-size:13px;color:var(--muted)}
+ 
+/* toolkit */
+.tabs{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+.tabs > *{min-width:0}
+.tablist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tab{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font:400 26px var(--serif);color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer;transition:color .3s,padding .4s var(--ease)}
+.tab .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);padding-left:12px}
+.tab[aria-selected="true"] .k{color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;min-height:270px}
+.panel h3{font-family:var(--serif);font-size:clamp(36px,3.8vw,50px);line-height:1;margin-bottom:12px}
+.panel p{color:var(--muted);margin:0 0 26px;max-width:54ch}
+.panel .tag{font-size:13px;padding:7px 14px}
+.panel.swap{animation:fade .5s var(--ease)}
+.ticker{overflow:hidden;margin-top:64px;padding-block:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;animation:marquee 42s linear infinite}
+.track span{font-family:var(--serif);font-size:clamp(40px,5vw,68px);line-height:1.1;padding-right:44px;white-space:nowrap}
+.track span:nth-child(even){font-style:italic;color:var(--muted)}
+.track span::after{content:"+";font-family:var(--sans);font-style:normal;font-weight:300;font-size:.5em;color:var(--accent);vertical-align:middle;margin-left:44px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+ 
+/* journey */
+.journey{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:240px 1fr 1fr;gap:32px;padding:30px 0;border-top:1px solid var(--line);align-items:baseline}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step > *{min-width:0}
+.step .yr{font-family:var(--serif);font-style:italic;font-size:46px;line-height:1}
+.step.next .yr{color:var(--accent)}
+.step h3{font-family:var(--serif);font-size:30px;line-height:1.05}
+.step p{margin:0;color:var(--muted)}
+ 
+/* contact */
+.contact{padding-block:130px 60px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:36px;text-align:center;align-items:center}
+.contact h2{font-family:var(--serif);font-size:clamp(60px,10vw,150px);line-height:.92;letter-spacing:-.025em}
+.contact > p:not(.label){color:#d8d4cb;font-size:18px;max-width:44ch;margin:0}
+.clist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:960px;text-align:left}
+.citem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border:1px solid var(--line-2);border-radius:16px;background:var(--card);transition:border-color .3s,transform .4s var(--ease);min-width:0}
+a.citem:hover{border-color:var(--accent);transform:translateY(-4px)}
+.citem > div{min-width:0}
+.citem small{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.citem span.v{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all}
+#em{font-size:13px}
+.citem{padding:16px 16px}
+.copy{font:400 12px var(--sans);border:1px solid var(--line-2);background:transparent;color:var(--fg);border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--fg);color:var(--bg)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px 40px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+ 
+@media (max-width:1100px){
+  .side{display:none}
+}
+@media (max-width:980px){
+  .navlinks{display:none}
+  .sh,.tabs{grid-template-columns:1fr;gap:16px}
+  .wc.big{grid-template-columns:1fr}
+  .wc.big .media{min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}
+  .row{grid-template-columns:44px 1fr;gap:10px 16px}
+  .row > :nth-child(3),.row > :nth-child(4){grid-column:2}
+  .row .links{justify-content:flex-start}
+  .step{grid-template-columns:130px 1fr;gap:12px 24px}
+  .step p{grid-column:2}
+  .clist{grid-template-columns:1fr}
+  .bar .mid,.ribbon{display:none}
+  .bar{grid-template-columns:1fr auto}.bar .rt{grid-column:auto}
+}
+@media (max-width:720px){
+  .nav{padding:10px 10px 10px 18px}
+  .logo{font-size:24px}
+  .talk{gap:14px;padding:10px 14px}
+  .corner{top:108px;font-size:10px;letter-spacing:.14em}
+  .corner.r{display:none}
+  .hero{min-height:760px}
+  .name{font-size:clamp(52px,15.5vw,120px)}
+  .stage{padding-bottom:96px}
+  .explore{gap:20px;padding:12px 20px}
+  .work,.tri{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  section{padding-block:80px}
+  .step{grid-template-columns:1fr}
+  .step p{grid-column:auto}
+}
+
+.step{grid-template-columns:200px 1fr 1.15fr;align-items:start;padding:34px 0}
+.step .what{display:flex;flex-direction:column;gap:10px}
+.step .what .tags{margin-top:8px}
+.step ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.step li{display:grid;grid-template-columns:22px 1fr;color:#cfcac0}
+.step li::before{content:"+";color:var(--accent)}
+.win strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(52px,5.4vw,76px);line-height:1;color:var(--accent);margin-bottom:26px}
+.win h3{font-size:30px}
+@media(max-width:980px){.step{grid-template-columns:110px 1fr}.step ul{grid-column:2}}
+@media(max-width:720px){.step{grid-template-columns:1fr}.step ul{grid-column:auto}}
+h2 em,h3 em{font-size:1em}
+p{margin:0}
+.work .wc.big .media{min-height:600px}
+.wipe{position:absolute;inset:0}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wipe .ln{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--fg)}
+.wipe .kn{position:absolute;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--fg);color:#111;display:grid;place-items:center}
+.hud{z-index:2}.hud span{background:rgba(5,5,5,.78);padding:4px 10px;border-radius:999px}
+.thumbs{display:flex;gap:10px}
+.thumb{width:60px;height:60px;padding:0;border-radius:14px;overflow:hidden;border:2px solid var(--line-2);background:none;cursor:pointer}
+.thumb[aria-pressed="true"]{border-color:var(--accent)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.term{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:radial-gradient(120% 90% at 100% 0%,#2a160b,#07080c 60%)}
+.term code{font-family:var(--mono);font-size:clamp(16px,1.9vw,24px);color:var(--accent);overflow-wrap:anywhere}
+.term .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 15px var(--sans);min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:#c9c6bf;cursor:pointer;transition:all .3s var(--ease)}
+.chip:hover{color:var(--fg);border-color:#4a4a4d}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pair{position:absolute;inset:0;display:grid;grid-template-columns:1.45fr 1fr;gap:2px}
+.pair img{width:100%;height:100%;object-fit:cover;display:block}.pair img:first-child{object-fit:contain;background:#54545f}
+.dots{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:26px;background:radial-gradient(100% 80% at 0% 100%,#2a160b,#07080c 60%)}
+.dots .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dots .d{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--accent)}
+.flow{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px;background:radial-gradient(120% 90% at 100% 0%,#2a160b,#07080c 60%)}
+.flow div{background:#1a1a1c;border-radius:14px;padding:13px 18px;font-size:15px;color:#e2ded5}
+.flow div:last-child{background:var(--fg);color:#111}
+@media (max-width:980px){.work .wc.big .media{min-height:0;aspect-ratio:1/1}}
+@media (max-width:720px){.work .wc .media{aspect-ratio:1/1}.name{white-space:normal}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0}.wipe{--x:50%}
+.wipe:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:-4px}
+.wipe .mask{clip-path:inset(0 0 0 var(--x))}
+.wipe .ln,.wipe .kn{left:var(--x)}
+.tab{color:#8c8a85}.tab[aria-pressed="true"]{color:var(--fg);padding-left:12px}
+section,.contact{scroll-margin-top:90px}
+@media(max-width:720px){
+.work .wc .media:has(.term){aspect-ratio:auto}
+.term{position:static;gap:22px}
+.work .wc .media:has(.pair){aspect-ratio:4/3}
+.pair{grid-template-columns:1fr 1.1fr}
+}
+/* glass circle cursor; grows into a photo of Prashant over the name */
+.gc{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;z-index:9999;opacity:0;isolation:isolate;will-change:transform;
+  transition:width .55s var(--ease),height .55s var(--ease),margin .55s var(--ease),opacity .3s;
+  background:radial-gradient(120% 120% at 30% 25%,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(255,255,255,.02) 70%,rgba(255,255,255,.12));
+  backdrop-filter:blur(3px) saturate(1.8) brightness(1.08);-webkit-backdrop-filter:blur(3px) saturate(1.8) brightness(1.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 2px 3px 6px rgba(255,255,255,.35),inset -3px -4px 8px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.35)}
+.gc.refract{backdrop-filter:url(#gc-lens) blur(1.5px) saturate(1.8) brightness(1.08)}
+.gc.on{opacity:1}
+.gc.link{width:58px;height:58px;margin:-29px 0 0 -29px}
+.gc.down{width:26px;height:26px;margin:-13px 0 0 -13px}
+.gc.face{width:230px;height:230px;margin:-115px 0 0 -115px;backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:#0b0b0c;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 18px 50px rgba(0,0,0,.7)}
+.gc .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0;transform:scale(.6);transition:opacity .35s var(--ease),transform .6s var(--ease);z-index:1;
+  background:#0b0b0c}
+.gc .ph i{position:absolute;left:0;top:0;width:var(--s,480px);height:var(--s,480px);background:url(assets/prashant.jpg) center/cover;
+  transform:translate3d(var(--px,0),var(--py,0),0);-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.gc.face .ph{opacity:1;transform:none}
+.gc::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;mix-blend-mode:screen;
+  background:radial-gradient(60% 40% at 32% 18%,rgba(255,255,255,.55),transparent 60%),radial-gradient(70% 50% at 70% 92%,rgba(255,122,61,.18),transparent 65%)}
+.gc.face::after{mix-blend-mode:normal;background:radial-gradient(50% 30% at 32% 14%,rgba(255,255,255,.28),transparent 60%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),inset 4px 6px 12px rgba(255,255,255,.28),inset -8px -10px 20px rgba(0,0,0,.35)}
+.gc-dot{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--fg);pointer-events:none;z-index:10000;opacity:0;transition:opacity .3s}
+.gc-dot.on{opacity:1}.gc-dot.hide{opacity:0}
+html.gc-active,html.gc-active *{cursor:none!important}
+/* hero dot field: a grid of dots that ripples away from the cursor */
+.field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;
+  -webkit-mask-image:radial-gradient(70% 65% at 50% 45%,#000 35%,transparent 100%);mask-image:radial-gradient(70% 65% at 50% 45%,#000 35%,transparent 100%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav" id="top">
+<a class="logo" href="#top">Prashant Dagar</a>
+<nav class="navlinks" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a></nav>
+<a class="talk" href="#contact">Let's talk<span class="arr" aria-hidden="true">↗</span></a>
+</header>
+<div class="hero">
+<div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+<p class="corner l mono">Open to AI and ML roles</p>
+<p class="corner r mono">Faridabad, India</p>
+<div class="side" aria-hidden="true"><span class="mono">01 / Focus</span><span class="plus">+</span><ul class="mono"><li>Vision</li><li>Language</li><li>APIs</li></ul></div>
+<div class="stage">
+<h1 class="name"><span class="w"><span>Prashant</span></span> <span class="w"><span><em>Dagar</em></span></span></h1>
+<p class="lede">I build <span class="rot" id="word">vision models</span>,<br>and the APIs that put them to work.</p>
+<div class="cta"><a class="explore" href="#work">See my work<span class="arr dn" aria-hidden="true">↓</span></a><a class="convo" href="#contact">Get in touch<span class="arr" aria-hidden="true">↗</span></a></div>
+</div>
+<div class="bar"><a class="scrolldisc mono" href="#about">Scroll <span class="arr" aria-hidden="true">↓</span></a><span class="rt mono" style="color: #d8d4cb">IIIT Sonepat, 2025</span></div>
+</div>
+<div class="stats">
+<div><strong>5</strong><span>projects with public code</span></div>
+<div><strong>23</strong><span>classes labelled by my U-Net</span></div>
+<div><strong>AWS</strong><span>Certified Cloud Practitioner</span></div>
+<div><strong>2025</strong><span>B.Tech CSE, IIIT Sonepat</span></div>
+</div>
+<section id="about" aria-labelledby="ab-h">
+<div class="sh"><p class="label"><b>02</b> / About</p><div><h2 id="ab-h">I teach software <em>to look and read.</em></h2><p class="lead">I graduated in computer science from IIIT Sonepat in 2025. My projects start from a picture or a sentence and end with something a program can use: a label for every pixel, a missing bolt, the right function to run.</p></div></div>
+<div class="tri">
+<div class="box"><p class="label">See</p><h3>Pictures <em>into labels.</em></h3><p>Segmentation with U-Net and SegNet-style models, and part checking with OpenCV.</p></div>
+<div class="box"><p class="label">Read</p><h3>Words <em>into actions.</em></h3><p>Semantic search with MiniLM and FAISS, behind FastAPI and Flask services.</p></div>
+<div class="box"><p class="label">Lead</p><h3>Code <em>with others.</em></h3><p>Led Coding Club Enigmatic at IIIT Sonepat from 2021 to 2025.</p></div>
+</div>
+</section>
+<section id="work" aria-labelledby="wk-h">
+<div class="sh"><p class="label"><b>03</b> / Selected work</p><div><h2 id="wk-h">Drag it, click it, <em>read the code.</em></h2></div></div>
+<div class="work">
+<article class="wc big">
+<div class="media"><div class="wipe" id="wipe">
+<img id="photo" src="assets/cat.jpg" alt="Grey cat licking its nose">
+<img id="mask" class="mask" src="assets/cat-mask.png" alt="Prediction from the SegNet-style model">
+<div class="ln" aria-hidden="true"></div>
+<div class="kn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-6 6 6 6M17 7l6 6-6 6"></path></svg></div>
+<input type="range" min="0" max="100" value="50" id="range" aria-label="Slide between the photo and the model's prediction">
+</div><div class="hud t"><span>Photo</span><span id="model">SegNet-style prediction</span></div></div>
+<div class="body">
+<div class="top"><span class="idx">01 / Computer vision</span></div>
+<h3>Semantic <em>segmentation</em></h3>
+<p>Two models that label every pixel in a photo. Drag the line to compare a photo with what the model predicted.</p>
+<div class="thumbs" id="thumbs"></div>
+<ul>
+<li>U-Net on drone scenes: 79.8% of pixels right across 23 classes, on 80 unseen photos</li>
+<li>SegNet-style on pets: 84.2% of pixels right on 3,669 photos</li>
+<li>Different datasets, so the scores are not a comparison</li>
+</ul>
+<div class="tags"><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">U-Net</span><span class="tag">ResNet34</span></div>
+<div class="links"><a href="https://github.com/prashantdagar001/Vision-Architecture-Benchmarking" target="_blank" rel="noopener">View code<span class="arr" aria-hidden="true">↗</span></a></div>
+</div>
+</article>
+<article class="wc">
+<div class="media"><div class="term"><span class="mono" style="color: #c9c6bf">Pick a sentence</span><div class="chips" id="prompts"></div><code aria-live="polite" id="fn">get_memory_usage()</code></div></div>
+<div class="body">
+<div class="top"><span class="idx">02 / Language</span></div>
+<h3>Plain English <em>to Python</em></h3>
+<p>An API that takes a normal sentence, finds the function that fits and runs it. It tries phrase patterns first, then searches by meaning.</p>
+<div class="tags"><span class="tag">FastAPI</span><span class="tag">MiniLM</span><span class="tag">FAISS</span><span class="tag">Docker</span></div>
+<div class="links"><a href="https://github.com/prashantdagar001/Automation-API" target="_blank" rel="noopener">View code<span class="arr" aria-hidden="true">↗</span></a></div>
+</div>
+</article>
+<article class="wc">
+<div class="media"><div class="pair zoom"><img src="assets/cad-model.jpg" alt="CAD render of a bar held by two bolts"><img src="assets/real-part.jpg" alt="Photo of the real part with the lower bolt missing"></div><div class="hud b"><span>CAD: two bolts</span><span>Photo: one missing</span></div></div>
+<div class="body">
+<div class="top"><span class="idx">03 / Computer vision</span></div>
+<h3>CAD part <em>checker</em></h3>
+<p>Compares a photo of an assembly with its CAD model and checks each part for presence, position and size. Run on 5 assemblies with 157 parts. Lining up photos taken at other angles is still unsolved.</p>
+<div class="tags"><span class="tag">OpenCV</span><span class="tag">NumPy</span><span class="tag">ORB</span></div>
+<div class="links"><a href="https://github.com/prashantdagar001/prashantdagar001-Computer-Vision-CAD-Quality-Verifier" target="_blank" rel="noopener">View code<span class="arr" aria-hidden="true">↗</span></a></div>
+</div>
+</article>
+<article class="wc">
+<div class="media"><div class="dots"><div><strong style="font-weight: 500">28 of 29</strong> Parkinson's recordings caught<div class="r" aria-hidden="true"><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d"></span></div></div><div><strong style="font-weight: 500">6 of 10</strong> healthy recordings cleared<div class="r" aria-hidden="true"><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span></div></div></div></div>
+<div class="body">
+<div class="top"><span class="idx">04 / Machine learning</span></div>
+<h3>Parkinson's <em>detection</em></h3>
+<p>A support vector machine that flags Parkinson's from 22 voice measurements. Tested on 39 recordings it had not seen, with an F1 score of 0.918. A student project, not a medical tool. Code written by Sushant Dagar.</p>
+<div class="tags"><span class="tag">scikit-learn</span><span class="tag">SVM</span><span class="tag">Flask</span></div>
+<div class="links"><a href="https://github.com/prashantdagar001/Parkinson-prediction" target="_blank" rel="noopener">View code<span class="arr" aria-hidden="true">↗</span></a></div>
+</div>
+</article>
+<article class="wc">
+<div class="media"><div class="flow"><div>Read the page with LangChain</div><div>Find matching passages with MiniLM and FAISS</div><div>Answer with flan-t5-small</div></div></div>
+<div class="body">
+<div class="top"><span class="idx">05 / Retrieval</span></div>
+<h3>Web page <em>chatbot</em></h3>
+<p>A chatbot API that reads a web page and answers questions from what it says. It takes earlier messages into account, so follow-up questions work.</p>
+<div class="tags"><span class="tag">LangChain</span><span class="tag">Flan-T5</span><span class="tag">FAISS</span><span class="tag">Flask</span></div>
+<div class="links"><a href="https://github.com/prashantdagar001/langchain-chatbot" target="_blank" rel="noopener">View code<span class="arr" aria-hidden="true">↗</span></a></div>
+</div>
+</article>
+</div>
+</section>
+<section id="toolkit" aria-labelledby="tk-h">
+<div class="sh"><p class="label"><b>04</b> / Toolkit</p><div><h2 id="tk-h">What I <em>build with.</em></h2></div></div>
+<div class="tabs">
+<div class="tablist" id="tabs"></div>
+<div class="panel" id="panel" style="min-height: 230px" aria-live="polite"></div>
+</div>
+<div class="ticker" aria-hidden="true"><div class="track"><span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>U-Net</span><span>LangChain</span><span>Hugging Face</span><span>FAISS</span><span>FastAPI</span><span>Flask</span><span>Docker</span><span>scikit-learn</span><span>Keras</span><span>AWS</span><span>C++</span><span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>U-Net</span><span>LangChain</span><span>Hugging Face</span><span>FAISS</span><span>FastAPI</span><span>Flask</span><span>Docker</span><span>scikit-learn</span><span>Keras</span><span>AWS</span><span>C++</span></div></div>
+</section>
+<section id="journey" aria-labelledby="jr-h">
+<div class="sh"><p class="label"><b>05</b> / Journey</p><div><h2 id="jr-h">So <em>far.</em></h2></div></div>
+<div class="tri" style="margin-bottom: 64px">
+<div class="box win"><strong>12,776</strong><h3>JEE Main rank</h3><p>All India Rank in 2021, about the top 1% of candidates.</p></div>
+<div class="box win"><strong>4 years</strong><h3>Leading Coding Club Enigmatic</h3><p>Led the IIIT Sonepat coding club from 2021 to 2025.</p></div>
+<div class="box win"><strong>100+</strong><h3>Reviewed commits</h3><p>Shipped during a three-month neural network internship at Coding Jr.</p></div>
+</div>
+<div class="journey">
+<div class="step"><span class="yr">2021</span><div class="what"><h3>Started at IIIT Sonepat</h3><p>B.Tech, Computer Science Engineering</p><div class="tags"><span class="tag">Education</span><span class="tag">Leadership</span></div></div><ul><li>Got in with JEE Main All India Rank 12,776</li><li>Became leader of Coding Club Enigmatic</li></ul></div>
+<div class="step"><span class="yr">2022</span><div class="what"><h3>Learning the foundations</h3><p>Early B.Tech years, IIIT Sonepat</p><div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">DSA</span><span class="tag">Linux</span><span class="tag">Git</span></div></div><ul><li>Programming in C, C++ and Java</li><li>Data structures and algorithms</li><li>Working with Linux and Git</li></ul></div>
+<div class="step"><span class="yr">2023</span><div class="what"><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services, valid 2023 to 2026</p><div class="tags"><span class="tag">AWS</span><span class="tag">Cloud</span><span class="tag">Certification</span></div></div><ul><li>Passed the exam on AWS services, security and pricing</li></ul></div>
+<div class="step"><span class="yr">2024</span><div class="what"><h3>Segmentation and satellite data</h3><p>B.Tech project and ISRO certificate</p><div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">OpenCV</span><span class="tag">ResNet34</span><span class="tag">Pandas</span></div></div><ul><li>Trained a 24.5-million-parameter U-Net to label drone scenes in 23 classes</li><li>Trained a SegNet-style model on 3,680 pet photos</li><li>Earned the AI/ML for Geodata Analysis certificate from ISRO</li></ul></div>
+<div class="step"><span class="yr">2025</span><div class="what"><h3>Artificial Neural Network Intern</h3><p>Coding Jr, February to April</p><div class="tags"><span class="tag">Experience</span><span class="tag">Neural networks</span><span class="tag">Hyperparameter tuning</span></div></div><ul><li>Improved the accuracy of an AI co-pilot model by 25%</li><li>Cut model training time by 30%</li><li>Halved manual data preparation with automated pipelines</li></ul></div>
+<div class="step"><span class="yr">2025</span><div class="what"><h3>Graduated and kept building</h3><p>B.Tech completed, IIIT Sonepat</p><div class="tags"><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">FAISS</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Pydantic</span></div></div><ul><li>Built a chatbot that answers from web pages</li><li>Built an API that turns plain English into Python function calls</li><li>Built a checker that compares real parts with their CAD models</li></ul></div>
+<div class="step"><span class="yr">2026</span><div class="what"><h3>Going deeper</h3><p>Learning, and public work on GitHub</p><div class="tags"><span class="tag">Docker</span><span class="tag">PyTorch</span><span class="tag">Medical imaging</span></div></div><ul><li>Learning PyTorch and medical image segmentation</li><li>Learning to judge models by mean IoU, not accuracy alone</li><li>Packaged the function API with Docker</li><li>Documented the segmentation and chatbot projects</li></ul></div>
+<div class="step next"><span class="yr">Next</span><div class="what"><h3>A team to build with</h3><p>First full-time role</p><div class="tags"><span class="tag">Open to work</span></div></div><ul><li>Computer vision, language models or machine learning</li><li>Based in Faridabad, Haryana</li></ul></div>
+</div>
+</section>
+<div class="contact" id="contact">
+<p class="label"><b>06</b> / Contact</p>
+<h2>Let's build <em>together.</em></h2>
+<p>Hiring for an AI or machine learning role? Email is the fastest way to reach me.</p>
+<div class="clist">
+<a class="citem" href="mailto:prashantdagar@outlook.com"><div><small>Email</small><span class="v">prashantdagar@outlook.com</span></div><span class="arr" aria-hidden="true">↗</span></a>
+<a class="citem" href="https://github.com/prashantdagar001" target="_blank" rel="noopener"><div><small>GitHub</small><span class="v">prashantdagar001</span></div><span class="arr" aria-hidden="true">↗</span></a>
+<a class="citem" href="https://www.linkedin.com/in/prashant-dagar-ai-ml/" target="_blank" rel="noopener"><div><small>LinkedIn</small><span class="v">prashant-dagar-ai-ml</span></div><span class="arr" aria-hidden="true">↗</span></a>
+</div>
+</div>
+<footer><span>© 2026 Prashant Dagar</span><span>Photos: Oxford-IIIT Pet, TU Graz Drone Dataset</span></footer>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* Edit these lists to change the interactive parts of the page. */
+const PICS = [
+  { label: 'Show the grey cat', alt: 'Grey cat licking its nose', model: 'SegNet-style', photo: 'assets/cat.jpg', mask: 'assets/cat-mask.png' },
+  { label: 'Show the blue-eyed cat', alt: 'Blue-eyed cat looking up', model: 'SegNet-style', photo: 'assets/blue-eyed-cat.jpg', mask: 'assets/blue-eyed-cat-mask.png' },
+  { label: 'Show the drone photo', alt: 'Drone photo of a path between houses', model: 'U-Net', photo: 'assets/drone.jpg', mask: 'assets/drone-prediction.png' }
+];
+const PROMPTS = [['Show memory usage', 'get_memory_usage'], ['Open the calculator', 'open_calculator'], ['What is my CPU doing?', 'get_cpu_usage'], ['Browse the web', 'open_chrome'], ['List running tasks', 'list_running_processes'], ['Create a folder', 'create_directory']];
+const TABS = [
+  { name: 'Vision and ML', text: 'Training and checking models that work on images and measurements.', tags: ['TensorFlow', 'Keras', 'OpenCV', 'U-Net', 'ResNet34', 'Segmentation Models', 'scikit-learn', 'NumPy', 'Pandas', 'Matplotlib'] },
+  { name: 'Language models', text: 'Search by meaning, and answers grounded in a source.', tags: ['LangChain', 'Hugging Face', 'Sentence-Transformers', 'MiniLM', 'FAISS', 'Flan-T5', 'RAG', 'Semantic search'] },
+  { name: 'Engineering', text: 'The services and tools around the models.', tags: ['Python', 'C++', 'Java', 'FastAPI', 'Flask', 'Pydantic', 'Uvicorn', 'REST APIs', 'Docker', 'AWS', 'Git', 'Linux'] }
+];
+const WORDS = ['vision models', 'semantic search', 'ML pipelines', 'RAG chatbots'];
+
+/* Builds a row of buttons where one is always selected. */
+function choices(box, items, cls, fill, onPick) {
+  const buttons = items.map((item, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    fill(b, item);
+    b.addEventListener('click', () => pick(i));
+    box.append(b);
+    return b;
+  });
+  function pick(i) {
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    onPick(items[i]);
+  }
+  pick(0);
+}
+
+choices($('thumbs'), PICS, 'thumb', (b, p) => {
+  b.setAttribute('aria-label', p.label);
+  const img = new Image();
+  img.src = p.photo;
+  img.alt = '';
+  b.append(img);
+}, (p) => {
+  $('photo').src = p.photo;
+  $('photo').alt = p.alt;
+  $('mask').src = p.mask;
+  $('mask').alt = 'Prediction from the ' + p.model + ' model';
+  $('model').textContent = p.model + ' prediction';
+});
+choices($('prompts'), PROMPTS, 'chip', (b, p) => { b.textContent = p[0]; }, (p) => { $('fn').textContent = p[1] + '()'; });
+choices($('tabs'), TABS, 'tab', (b, t) => { b.textContent = t.name; }, (t) => {
+  const h = document.createElement('h3'), p = document.createElement('p'), tags = document.createElement('div');
+  h.textContent = t.name;
+  p.textContent = t.text;
+  tags.className = 'tags';
+  t.tags.forEach((name) => {
+    const s = document.createElement('span');
+    s.className = 'tag';
+    s.textContent = name;
+    tags.append(s);
+  });
+  $('panel').replaceChildren(h, p, tags);
+});
+
+const slide = () => $('wipe').style.setProperty('--x', $('range').value + '%');
+$('range').addEventListener('input', slide);
+slide();
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let i = 0;
+  setInterval(() => { i = (i + 1) % WORDS.length; $('word').textContent = WORDS[i]; }, 2600);
+}
+
+
+/* Glass circle cursor. Over the name it grows into a window onto a photo of Prashant pinned at the centre of the name. */
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true'); svg.style.position = 'absolute';
+  svg.innerHTML = '<filter id="gc-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter>';
+  const gc = document.createElement('div'); gc.className = 'gc'; gc.setAttribute('aria-hidden', 'true'); gc.innerHTML = '<div class="ph"><i></i></div>';
+  const dot = document.createElement('div'); dot.className = 'gc-dot'; dot.setAttribute('aria-hidden', 'true');
+  document.body.append(svg, gc, dot);
+  if (window.chrome) gc.classList.add('refract'); /* the lens distortion only works in Chromium */
+  new Image().src = 'assets/prashant.jpg'; /* preload so the photo is ready on first hover */
+  document.documentElement.classList.add('gc-active');
+  const name = document.querySelector('.hero .name');
+  const ph = gc.querySelector('.ph i');
+  /* keep the photo centred on the name; the circle only moves the window */
+  const place = () => {
+    if (!name) return;
+    const r = name.getBoundingClientRect(), S = Math.max(r.height * 2.6, 340), half = gc.offsetWidth / 2;
+    ph.style.setProperty('--s', S + 'px');
+    ph.style.setProperty('--px', (r.left + r.width / 2 - S / 2 - (x - half)) + 'px');
+    ph.style.setProperty('--py', (r.top + r.height / 2 - S / 2 - (y - half)) + 'px');
+  };
+  let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, raf = 0, seen = false;
+  const tick = () => {
+    const k = still ? 1 : .18, vx = (tx - x) * k, vy = (ty - y) * k;
+    x += vx; y += vy;
+    const sp = Math.min(Math.hypot(vx, vy), 40), ang = Math.atan2(vy, vx) * 57.3, st = still ? 0 : sp / 140;
+    gc.style.transform = `translate3d(${x}px,${y}px,0) rotate(${ang}deg) scale(${1 + st},${1 - st * .6}) rotate(${-ang}deg)`;
+    place();
+    raf = Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1 || gc.classList.contains('face') ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('mousemove', (e) => {
+    tx = e.clientX; ty = e.clientY;
+    dot.style.transform = `translate3d(${tx}px,${ty}px,0)`;
+    if (!seen) { seen = true; x = tx; y = ty; gc.classList.add('on'); dot.classList.add('on'); }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { gc.classList.remove('on'); dot.classList.remove('on'); seen = false; });
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target, onName = !!(name && name.contains(t)), onLink = !onName && !!t.closest('a,button,input,label,.tab,.chip,.thumb');
+    gc.classList.toggle('face', onName); gc.classList.toggle('link', onLink);
+    if (onName && !raf) raf = requestAnimationFrame(tick); dot.classList.toggle('hide', onName);
+  });
+  addEventListener('mousedown', () => gc.classList.add('down'));
+  addEventListener('mouseup', () => gc.classList.remove('down'));
+})();
+
+/* Dot field behind the name. Dots are pushed away from the cursor and glow; a slow wave runs when idle. */
+(() => {
+  const cv = $('field'); if (!cv) return;
+  const ctx = cv.getContext('2d'), hero = cv.parentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GAP = 22, R = 170, PUSH = 26;
+  let w = 0, h = 0, dpr = 1, dots = [], mx = -9999, my = -9999, on = false, visible = true, t0 = performance.now();
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); w = hero.clientWidth; h = hero.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = [];
+    const ox = (w % GAP) / 2, oy = (h % GAP) / 2;
+    for (let y = oy; y < h; y += GAP) for (let x = ox; x < w; x += GAP) dots.push({ x, y, dx: 0, dy: 0 });
+  };
+  const draw = (now) => {
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      let tx = 0, ty = 0, glow = 0;
+      if (on) {
+        const vx = d.x - mx, vy = d.y - my, dist = Math.hypot(vx, vy);
+        if (dist < R && dist > .01) { const f = (1 - dist / R) ** 2; tx = vx / dist * f * PUSH; ty = vy / dist * f * PUSH; glow = f; }
+      }
+      const wave = still ? 0 : Math.sin(d.x * .012 + d.y * .008 - t * 1.4) * .5 + .5;
+      d.dx += (tx - d.dx) * .15; d.dy += (ty - d.dy) * .15;
+      const a = .14 + wave * .1 + glow * .75, r = 1.1 + wave * .25 + glow * 1.6;
+      ctx.fillStyle = glow > .05 ? `rgba(255,${Math.round(237 - glow * 115)},${Math.round(228 - glow * 167)},${a})` : `rgba(241,237,228,${a})`;
+      ctx.beginPath(); ctx.arc(d.x + d.dx, d.y + d.dy, r, 0, 6.2832); ctx.fill();
+    }
+    if (!still && visible) requestAnimationFrame(draw);
+  };
+  size();
+  addEventListener('resize', () => { size(); if (still) draw(performance.now()); });
+  addEventListener('mousemove', (e) => {
+    const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; on = my > -R && my < r.height + R;
+    if (still) draw(performance.now());
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => { on = false; });
+  new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was && !still) requestAnimationFrame(draw); }).observe(hero);
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
