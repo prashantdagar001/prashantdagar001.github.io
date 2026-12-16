@@ -73,6 +73,10 @@ a:hover .arr.dn{transform:translateY(3px)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .side ul{list-style:none;margin:-14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;color:#cfcac0}
 .stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:110px}
+.subject{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(620px,92vw);height:470px;z-index:0;
+  -webkit-mask-image:radial-gradient(60% 62% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(60% 62% at 50% 48%,#000 45%,transparent 100%);animation:fadeIn 1.6s .1s var(--ease) both}
+.subject img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .kicker{position:relative;z-index:1;color:#d8d4cb;margin:0 0 10px;animation:fade 1s .5s var(--ease) both}
 .name{position:relative;z-index:1;font-family:var(--serif);font-weight:400;font-size:clamp(68px,11.5vw,176px);line-height:.92;letter-spacing:-.025em;white-space:nowrap}
 .name .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .1em}
@@ -220,6 +224,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .clist{grid-template-columns:1fr}
   .bar .mid,.ribbon{display:none}
   .bar{grid-template-columns:1fr auto}.bar .rt{grid-column:auto}
+  .subject{height:380px}
 }
 @media (max-width:720px){
   .nav{padding:10px 10px 10px 18px}
@@ -335,11 +340,12 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <p class="corner r mono">Faridabad, India</p>
 <div class="side" aria-hidden="true"><span class="mono">01 / Focus</span><span class="plus">+</span><ul class="mono"><li>Vision</li><li>Language</li><li>APIs</li></ul></div>
 <div class="stage">
+<div class="subject"><img src="assets/hero-cat.webp" alt="A cat drawn in dots, cut out by Prashant's segmentation model"></div>
 <h1 class="name"><span class="w"><span>Prashant</span></span> <span class="w"><span><em>Dagar</em></span></span></h1>
 <p class="lede">I build <span class="rot" id="word">vision models</span>,<br>and the APIs that put them to work.</p>
 <div class="cta"><a class="explore" href="#work">See my work<span class="arr dn" aria-hidden="true">↓</span></a><a class="convo" href="#contact">Get in touch<span class="arr" aria-hidden="true">↗</span></a></div>
 </div>
-<div class="bar"><a class="scrolldisc mono" href="#about">Scroll <span class="arr" aria-hidden="true">↓</span></a><span class="rt mono" style="color: #d8d4cb">IIIT Sonepat, 2025</span></div>
+<div class="bar"><a class="scrolldisc mono" href="#about">Scroll <span class="arr" aria-hidden="true">↓</span></a><span class="mid mono">The cat was cut out by my own model</span></div>
 </div>
 <div class="stats">
 <div><strong>5</strong><span>projects with public code</span></div>
@@ -442,9 +448,9 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <div class="step"><span class="yr">2022</span><div class="what"><h3>Learning the foundations</h3><p>Early B.Tech years, IIIT Sonepat</p><div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">DSA</span><span class="tag">Linux</span><span class="tag">Git</span></div></div><ul><li>Programming in C, C++ and Java</li><li>Data structures and algorithms</li><li>Working with Linux and Git</li></ul></div>
 <div class="step"><span class="yr">2023</span><div class="what"><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services, valid 2023 to 2026</p><div class="tags"><span class="tag">AWS</span><span class="tag">Cloud</span><span class="tag">Certification</span></div></div><ul><li>Passed the exam on AWS services, security and pricing</li></ul></div>
 <div class="step"><span class="yr">2024</span><div class="what"><h3>Segmentation and satellite data</h3><p>B.Tech project and ISRO certificate</p><div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">OpenCV</span><span class="tag">ResNet34</span><span class="tag">Pandas</span></div></div><ul><li>Trained a 24.5-million-parameter U-Net to label drone scenes in 23 classes</li><li>Trained a SegNet-style model on 3,680 pet photos</li><li>Earned the AI/ML for Geodata Analysis certificate from ISRO</li></ul></div>
-<div class="step"><span class="yr">2025</span><div class="what"><h3>Artificial Neural Network Intern</h3><p>Coding Jr, February to April</p><div class="tags"><span class="tag">Experience</span><span class="tag">Neural networks</span><span class="tag">Hyperparameter tuning</span></div></div><ul><li>Improved the accuracy of an AI co-pilot model by 25%</li><li>Cut model training time by 30%</li><li>Halved manual data preparation with automated pipelines</li></ul></div>
-<div class="step"><span class="yr">2025</span><div class="what"><h3>Graduated and kept building</h3><p>B.Tech completed, IIIT Sonepat</p><div class="tags"><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">FAISS</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Pydantic</span></div></div><ul><li>Built a chatbot that answers from web pages</li><li>Built an API that turns plain English into Python function calls</li><li>Built a checker that compares real parts with their CAD models</li></ul></div>
+<div class="step"><span class="yr">2025</span><div class="what"><h3>Internship, then graduation</h3><p>Coding Jr intern, February to April. B.Tech completed, IIIT Sonepat</p><div class="tags"><span class="tag">Experience</span><span class="tag">Neural networks</span><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">FAISS</span><span class="tag">FastAPI</span></div></div><ul><li>Improved the accuracy of an AI co-pilot model by 25%</li><li>Cut model training time by 30% and halved manual data preparation</li><li>Built a chatbot that answers from web pages</li><li>Built an API that turns plain English into Python function calls</li><li>Built a checker that compares real parts with their CAD models</li></ul></div>
 <div class="step"><span class="yr">2026</span><div class="what"><h3>Going deeper</h3><p>Learning, and public work on GitHub</p><div class="tags"><span class="tag">Docker</span><span class="tag">PyTorch</span><span class="tag">Medical imaging</span></div></div><ul><li>Learning PyTorch and medical image segmentation</li><li>Learning to judge models by mean IoU, not accuracy alone</li><li>Packaged the function API with Docker</li><li>Documented the segmentation and chatbot projects</li></ul></div>
+<div class="step next"><span class="yr">Soon</span><div class="what"><h3>Calcium segmentation</h3><p>Planned project, medical imaging</p><div class="tags"><span class="tag">Planned</span><span class="tag">PyTorch</span><span class="tag">U-Net</span><span class="tag">Medical imaging</span></div></div><ul><li>Find and outline calcium deposits in CT scans, pixel by pixel</li><li>Build on my drone and pet segmentation models</li><li>Judge it by Dice score and IoU, the way medical segmentation is measured</li></ul></div>
 <div class="step next"><span class="yr">Next</span><div class="what"><h3>A team to build with</h3><p>First full-time role</p><div class="tags"><span class="tag">Open to work</span></div></div><ul><li>Computer vision, language models or machine learning</li><li>Based in Faridabad, Haryana</li></ul></div>
 </div>
 </section>
