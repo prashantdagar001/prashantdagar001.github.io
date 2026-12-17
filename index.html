@@ -298,12 +298,26 @@ p{margin:0}
 @media (max-width:720px){.work .wc .media{aspect-ratio:1/1}.name{white-space:normal}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0}.wipe{--x:50%}
+.work .wc.big.agent .media{min-height:460px}
+.rp{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;gap:16px;background:radial-gradient(120% 90% at 0% 0%,#2a160b,#07080c 60%)}
+.rp .chips{display:flex;flex-wrap:wrap;gap:8px}
+.rp ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.rp li{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto;gap:12px;align-items:center;background:#141416;border:1px solid var(--line);border-radius:14px;padding:12px 16px;transition:border-color .4s,background .4s}
+.rp li .n{font-family:var(--mono);color:#8c8a85;text-align:right}
+.rp li .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 0;text-align:center;color:#c9c6bf}
+.rp li .nm{font-family:var(--mono);font-size:14px;color:#e2ded5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp li .st{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.rp li.rp-live{border-color:#5a3418}.rp li.rp-live .st{color:var(--accent)}
+.rp li.rp-saved .st{color:#8fd19e}
+.rp .sum{font-family:var(--mono);font-size:14px;color:#c9c6bf;margin:0}
 .wipe:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:-4px}
 .wipe .mask{clip-path:inset(0 0 0 var(--x))}
 .wipe .ln,.wipe .kn{left:var(--x)}
 .tab{color:#8c8a85}.tab[aria-pressed="true"]{color:var(--fg);padding-left:12px}
 section,.contact{scroll-margin-top:90px}
+@media(max-width:980px){.work .wc.big.agent .media{aspect-ratio:auto;min-height:0}.rp{position:static}}
 @media(max-width:720px){
+.rp li{grid-template-columns:22px 48px minmax(0,1fr);}.rp li .st{grid-column:2 / -1}
 .work .wc .media:has(.term){aspect-ratio:auto}
 .term{position:static;gap:22px}
 .work .wc .media:has(.pair){aspect-ratio:4/3}
@@ -346,7 +360,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p class="corner l mono">Open to AI and ML roles</p>
 <p class="corner r mono">Faridabad, India</p>
-<div class="side" aria-hidden="true"><span class="mono">01 / Focus</span><span class="plus">+</span><ul class="mono"><li>Vision</li><li>Language</li><li>APIs</li></ul></div>
+<div class="side" aria-hidden="true"><span class="mono">01 / Focus</span><span class="plus">+</span><ul class="mono"><li>Vision</li><li>Language</li><li>Agents</li></ul></div>
 <div class="stage">
 <div class="subject"><div class="gx"><div class="gx-spin"><img src="assets/hero-galaxy.webp" alt="A spiral galaxy drawn in white and orange dots"></div></div></div>
 <h1 class="name"><span class="w"><span>Prashant</span></span> <span class="w"><span><em>Dagar</em></span></span></h1>
@@ -356,7 +370,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <div class="bar"><a class="scrolldisc mono" href="#about">Scroll <span class="arr" aria-hidden="true">↓</span></a></div>
 </div>
 <div class="stats">
-<div><strong>5</strong><span>projects with public code</span></div>
+<div><strong>6</strong><span>projects with public code</span></div>
 <div><strong>23</strong><span>classes labelled by my U-Net</span></div>
 <div><strong>AWS</strong><span>Certified Cloud Practitioner</span></div>
 <div><strong>2025</strong><span>B.Tech CSE, IIIT Sonepat</span></div>
@@ -372,6 +386,27 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <section id="work" aria-labelledby="wk-h">
 <div class="sh"><p class="label"><b>03</b> / Selected work</p><div><h2 id="wk-h">Drag it, click it, <em>read the code.</em></h2></div></div>
 <div class="work">
+<article class="wc big agent">
+<div class="media"><div class="rp">
+<span class="mono" style="color: #c9c6bf">Pick a mode</span>
+<div class="chips" id="modes"></div>
+<ol id="rpsteps" aria-live="polite"></ol>
+<p class="sum" id="rpsum"></p>
+</div></div>
+<div class="body">
+<div class="top"><span class="idx">01 / Developer tools</span></div>
+<h3>Agent <em>Replay</em></h3>
+<p>AI agents fail at random, because the model answers a little differently each time. Agent Replay records every model call and tool call an agent makes, then replays the run exactly, offline and with no API calls, so the same bug happens every time.</p>
+<ul>
+<li>Replays a crashed run with 0 API calls, and branches from any step with another model or a forced result</li>
+<li>Diffs two runs and points to the first step where they split</li>
+<li>Turns a failed run into a pytest test that fails before the fix and passes after it</li>
+<li>About 0.1 ms of overhead per call, 45 tests, CI on Linux, Windows and macOS</li>
+</ul>
+<div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Typer</span><span class="tag">FastAPI</span><span class="tag">pytest</span><span class="tag">LLM agents</span></div>
+<div class="links"><a href="https://github.com/prashantdagar001/agentreplay" target="_blank" rel="noopener">View code<span class="arr" aria-hidden="true">↗</span></a></div>
+</div>
+</article>
 <article class="wc big">
 <div class="media"><div class="wipe" id="wipe">
 <img id="photo" src="assets/cat.jpg" alt="Grey cat licking its nose">
@@ -381,7 +416,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <input type="range" min="0" max="100" value="50" id="range" aria-label="Slide between the photo and the model's prediction">
 </div><div class="hud t"><span>Photo</span><span id="model">SegNet-style prediction</span></div></div>
 <div class="body">
-<div class="top"><span class="idx">01 / Computer vision</span></div>
+<div class="top"><span class="idx">02 / Computer vision</span></div>
 <h3>Semantic <em>segmentation</em></h3>
 <p>Two models that label every pixel in a photo. Drag the line to compare a photo with what the model predicted.</p>
 <div class="thumbs" id="thumbs"></div>
@@ -397,7 +432,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <article class="wc">
 <div class="media"><div class="term"><span class="mono" style="color: #c9c6bf">Pick a sentence</span><div class="chips" id="prompts"></div><code aria-live="polite" id="fn">get_memory_usage()</code></div></div>
 <div class="body">
-<div class="top"><span class="idx">02 / Language</span></div>
+<div class="top"><span class="idx">03 / Language</span></div>
 <h3>Plain English <em>to Python</em></h3>
 <p>An API that takes a normal sentence, finds the function that fits and runs it. It tries phrase patterns first, then searches by meaning.</p>
 <div class="tags"><span class="tag">FastAPI</span><span class="tag">MiniLM</span><span class="tag">FAISS</span><span class="tag">Docker</span></div>
@@ -407,7 +442,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <article class="wc">
 <div class="media"><div class="pair zoom"><img src="assets/cad-model.jpg" alt="CAD render of a bar held by two bolts"><img src="assets/real-part.jpg" alt="Photo of the real part with the lower bolt missing"></div><div class="hud b"><span>CAD: two bolts</span><span>Photo: one missing</span></div></div>
 <div class="body">
-<div class="top"><span class="idx">03 / Computer vision</span></div>
+<div class="top"><span class="idx">04 / Computer vision</span></div>
 <h3>CAD part <em>checker</em></h3>
 <p>Compares a photo of an assembly with its CAD model and checks each part for presence, position and size. Run on 5 assemblies with 157 parts. Lining up photos taken at other angles is still unsolved.</p>
 <div class="tags"><span class="tag">OpenCV</span><span class="tag">NumPy</span><span class="tag">ORB</span></div>
@@ -417,7 +452,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <article class="wc">
 <div class="media"><div class="dots"><div><strong style="font-weight: 500">28 of 29</strong> Parkinson's recordings caught<div class="r" aria-hidden="true"><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d"></span></div></div><div><strong style="font-weight: 500">6 of 10</strong> healthy recordings cleared<div class="r" aria-hidden="true"><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d" style="background: #ff7a3d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span></div></div></div></div>
 <div class="body">
-<div class="top"><span class="idx">04 / Machine learning</span></div>
+<div class="top"><span class="idx">05 / Machine learning</span></div>
 <h3>Parkinson's <em>detection</em></h3>
 <p>A support vector machine that flags Parkinson's from 22 voice measurements. Tested on 39 recordings it had not seen, with an F1 score of 0.918. A student project, not a medical tool. Code written by Sushant Dagar.</p>
 <div class="tags"><span class="tag">scikit-learn</span><span class="tag">SVM</span><span class="tag">Flask</span></div>
@@ -427,7 +462,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <article class="wc">
 <div class="media"><div class="flow"><div>Read the page with LangChain</div><div>Find matching passages with MiniLM and FAISS</div><div>Answer with flan-t5-small</div></div></div>
 <div class="body">
-<div class="top"><span class="idx">05 / Retrieval</span></div>
+<div class="top"><span class="idx">06 / Retrieval</span></div>
 <h3>Web page <em>chatbot</em></h3>
 <p>A chatbot API that reads a web page and answers questions from what it says. It takes earlier messages into account, so follow-up questions work.</p>
 <div class="tags"><span class="tag">LangChain</span><span class="tag">Flan-T5</span><span class="tag">FAISS</span><span class="tag">Flask</span></div>
@@ -457,7 +492,7 @@ html.gc-active,html.gc-active *{cursor:none!important}
 <div class="step"><span class="yr">2023</span><div class="what"><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services, valid 2023 to 2026</p><div class="tags"><span class="tag">AWS</span><span class="tag">Cloud</span><span class="tag">Certification</span></div></div><ul><li>Passed the exam on AWS services, security and pricing</li></ul></div>
 <div class="step"><span class="yr">2024</span><div class="what"><h3>Segmentation and satellite data</h3><p>B.Tech project and ISRO certificate</p><div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">OpenCV</span><span class="tag">ResNet34</span><span class="tag">Pandas</span></div></div><ul><li>Trained a 24.5-million-parameter U-Net to label drone scenes in 23 classes</li><li>Trained a SegNet-style model on 3,680 pet photos</li><li>Earned the AI/ML for Geodata Analysis certificate from ISRO</li></ul></div>
 <div class="step"><span class="yr">2025</span><div class="what"><h3>Internship, then graduation</h3><p>Coding Jr intern, February to April. B.Tech completed, IIIT Sonepat</p><div class="tags"><span class="tag">Experience</span><span class="tag">Neural networks</span><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">FAISS</span><span class="tag">FastAPI</span></div></div><ul><li>Improved the accuracy of an AI co-pilot model by 25%</li><li>Cut model training time by 30% and halved manual data preparation</li><li>Built a chatbot that answers from web pages</li><li>Built an API that turns plain English into Python function calls</li><li>Built a checker that compares real parts with their CAD models</li></ul></div>
-<div class="step"><span class="yr">2026</span><div class="what"><h3>Going deeper</h3><p>Learning, and public work on GitHub</p><div class="tags"><span class="tag">Docker</span><span class="tag">PyTorch</span><span class="tag">Medical imaging</span></div></div><ul><li>Learning PyTorch and medical image segmentation</li><li>Learning to judge models by mean IoU, not accuracy alone</li><li>Packaged the function API with Docker</li><li>Documented the segmentation and chatbot projects</li></ul></div>
+<div class="step"><span class="yr">2026</span><div class="what"><h3>Going deeper</h3><p>Learning, and public work on GitHub</p><div class="tags"><span class="tag">LLM agents</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">PyTorch</span><span class="tag">Medical imaging</span></div></div><ul><li>Built Agent Replay, an open-source tool that records and replays AI agent runs</li><li>Learning PyTorch and medical image segmentation</li><li>Learning to judge models by mean IoU, not accuracy alone</li><li>Packaged the function API with Docker</li><li>Documented the segmentation and chatbot projects</li></ul></div>
 <div class="step next"><span class="yr">Soon</span><div class="what"><h3>Calcium segmentation</h3><p>Planned project, medical imaging</p><div class="tags"><span class="tag">Planned</span><span class="tag">PyTorch</span><span class="tag">U-Net</span><span class="tag">Medical imaging</span></div></div><ul><li>Find and outline calcium deposits in CT scans, pixel by pixel</li><li>Build on my drone and pet segmentation models</li><li>Judge it by Dice score and IoU, the way medical segmentation is measured</li></ul></div>
 <div class="step next"><span class="yr">Next</span><div class="what"><h3>A team to build with</h3><p>First full-time role</p><div class="tags"><span class="tag">Open to work</span></div></div><ul><li>Computer vision, language models or machine learning</li><li>Based in Faridabad, Haryana</li></ul></div>
 </div>
@@ -483,13 +518,19 @@ const PICS = [
   { label: 'Show the blue-eyed cat', alt: 'Blue-eyed cat looking up', model: 'SegNet-style', photo: 'assets/blue-eyed-cat.jpg', mask: 'assets/blue-eyed-cat-mask.png' },
   { label: 'Show the drone photo', alt: 'Drone photo of a path between houses', model: 'U-Net', photo: 'assets/drone.jpg', mask: 'assets/drone-prediction.png' }
 ];
+const MODES = [
+  { name: 'Record', sum: '3 real calls, each saved to a local SQLite file', steps: [['live', 'live · 301 ms'], ['live', 'live · 2 ms'], ['live', 'live · 378 ms']] },
+  { name: 'Replay', sum: 'Same answers, same bug, 0 API calls', steps: [['saved', 'from recording'], ['saved', 'from recording'], ['saved', 'from recording']] },
+  { name: 'Branch at step 3', sum: 'Steps 1-2 free from the recording, step 3 live with a new model', steps: [['saved', 'from recording'], ['saved', 'from recording'], ['live', 'live · new model']] }
+];
+const RP_CALLS = [['LLM', 'messages.create'], ['Tool', 'lookup_order'], ['LLM', 'messages.create']];
 const PROMPTS = [['Show memory usage', 'get_memory_usage'], ['Open the calculator', 'open_calculator'], ['What is my CPU doing?', 'get_cpu_usage'], ['Browse the web', 'open_chrome'], ['List running tasks', 'list_running_processes'], ['Create a folder', 'create_directory']];
 const TABS = [
   { name: 'Vision and ML', text: 'Training and checking models that work on images and measurements.', tags: ['TensorFlow', 'Keras', 'OpenCV', 'U-Net', 'ResNet34', 'Segmentation Models', 'scikit-learn', 'NumPy', 'Pandas', 'Matplotlib'] },
   { name: 'Language models', text: 'Search by meaning, and answers grounded in a source.', tags: ['LangChain', 'Hugging Face', 'Sentence-Transformers', 'MiniLM', 'FAISS', 'Flan-T5', 'RAG', 'Semantic search'] },
-  { name: 'Engineering', text: 'The services and tools around the models.', tags: ['Python', 'C++', 'Java', 'FastAPI', 'Flask', 'Pydantic', 'Uvicorn', 'REST APIs', 'Docker', 'AWS', 'Git', 'Linux'] }
+  { name: 'Engineering', text: 'The services and tools around the models.', tags: ['Python', 'C++', 'Java', 'FastAPI', 'Flask', 'Pydantic', 'Uvicorn', 'REST APIs', 'Typer', 'SQLite', 'pytest', 'Docker', 'AWS', 'Git', 'Linux'] }
 ];
-const WORDS = ['vision models', 'semantic search', 'ML pipelines', 'RAG chatbots'];
+const WORDS = ['vision models', 'agent debugging tools', 'semantic search', 'ML pipelines', 'RAG chatbots'];
 
 /* Builds a row of buttons where one is always selected. */
 function choices(box, items, cls, fill, onPick) {
@@ -521,6 +562,20 @@ choices($('thumbs'), PICS, 'thumb', (b, p) => {
   $('mask').src = p.mask;
   $('mask').alt = 'Prediction from the ' + p.model + ' model';
   $('model').textContent = p.model + ' prediction';
+});
+choices($('modes'), MODES, 'chip', (b, m) => { b.textContent = m.name; }, (m) => {
+  $('rpsteps').replaceChildren(...RP_CALLS.map(([kind, name], i) => {
+    const li = document.createElement('li');
+    li.className = 'rp-' + m.steps[i][0];
+    for (const [cls, text] of [['n', String(i + 1)], ['k', kind], ['nm', name], ['st', m.steps[i][1]]]) {
+      const span = document.createElement('span');
+      span.className = cls;
+      span.textContent = text;
+      li.append(span);
+    }
+    return li;
+  }));
+  $('rpsum').textContent = m.sum;
 });
 choices($('prompts'), PROMPTS, 'chip', (b, p) => { b.textContent = p[0]; }, (p) => { $('fn').textContent = p[1] + '()'; });
 choices($('tabs'), TABS, 'tab', (b, t) => { b.textContent = t.name; }, (t) => {
